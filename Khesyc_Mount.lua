@@ -1,132 +1,66 @@
--- ****************************************************************************************************
--- Change Log:
--- Version 4.0.261013
--- 
--- 2023-10-13
--- Updated interface number for 12.1.5
---
--- 2026-07-17
--- Updated interface number for 12.0.7
---
--- 2026-01-20
--- Updated interface number for Midnight!
---
--- 2025-12-23
--- Small update to resolve joint mounts not working as expected.
---
--- 2025-08-16
--- Added exception for Dimensius the All-Devouring
---
--- 2025-08-08
--- Updated Exceptions list to account for the Rasha'nan fight in the Dawnbreaker dungeon
---
--- 2025-08-05
--- Updated interface number for 11.2.0
---
--- 2025-07-30
--- Lots and lots and LOTS of back-end updates and rework. This code is a mess, clearly I'm a data guy
--- and not a programmer.
--- Updated to use macros instead of an additional UI element.
--- Removed additional UI element and related layout options.
--- Updated slash commands to use uniform "/km" with different msg commands.
--- Removed keybindings settings.
--- Removed a bunch of old comments from the change log.
--- 
--- 2025-03-15
--- Updated interface number for 11.1.0 - I know, I'm late...
--- 
--- 2024-10-25
--- Updated interface number for 11.0.5
---
--- 2024-08-13
--- Updated interface number for 11.0.2
--- Updated GetAddonMetadata -> C_AddOns.GetAddonMetadata
---
--- 2024-07-28
--- Found a fix to the 11.0 Settings API update thanks to Tealc_1899 on CurseForge.
--- Removed speed-o-meter feature as it wasn't working with Dragonriding and there are better solutions.
--- Changed "Minimal" layout option to "Off"
--- Enabled Alt key modifier to trigger pitch lock/release (this was always in the code, just disabled)
--- Set pitch lock to 6 degrees while Skyriding.
--- 
--- 2024-07-25
--- Updated interface number for 11.0.0
--- Disabled Blizzard Options UI to prevent constant errors
---
--- 2024-01-24
--- Made a better fix for the Tindral Sageswift encounter that will set us up for a better product in the
---   future
---
--- 2024-01-19
--- Corrected a bug in the new logic that prevented correct mount summoning during Tindral Sageswift encounter
---
--- 2024-01-03
--- Updated interface number for 10.2.5
--- Added initial support for dynamic flying. Use new /kmdyn command to enable/disable dynamic flight
--- ****************************************************************************************************
+--slash commands
+	local km_debug = false;
+	SLASH_KHESYCMOUNT1 = "/km";
+	SlashCmdList["KHESYCMOUNT"] = function(msg)
+		if (msg == "settings") then
+			KhesycMountSettingsOpen();
 
-local km_debug = false;
-SLASH_KHESYCMOUNT1 = "/km";
-SlashCmdList["KHESYCMOUNT"] = function(msg)
-	if (msg == "settings") then
-		KhesycMountSettingsOpen();
+		elseif (msg == "tips") then
+			if km_Tips:IsVisible() then
+				km_Tips:Hide();
+			else
+				km_Tips:Show();
+			end
 
-	elseif (msg == "tips") then
-		if km_Tips:IsVisible() then
-			km_Tips:Hide();
+		elseif (msg == "reload") then
+			KhesycMountReload();
+
+		elseif (msg == "debug") then
+			if (km_debug) then
+				print("Khes'yc Mount - Debug Mode: Disabled");
+				km_debug = false;
+			else
+				print("Khes'yc Mount - Debug Mode: Enabled");
+				km_debug = true;
+			end
+
+		elseif (msg == "macro") then
+			KhesycMountCreateMacro();
+			PickupMacro(GetMacroIndexByName("km_mount"));
+
+		elseif (msg ~= nil and msg ~= "") then
+			print("Khes'yc Mount - Command Unknown: " .. msg);
+
+		elseif (UnitAffectingCombat("player")) then
+			C_MountJournal.SummonByID(0);
+
 		else
-			km_Tips:Show();
+		   KhesycMountUpdateMacro();
 		end
-
-	elseif (msg == "reload") then
-		KhesycMountReload();
-
-	elseif (msg == "debug") then
-		if (km_debug) then
-			print("Khes'yc Mount - Debug Mode: Disabled");
-			km_debug = false;
-		else
-			print("Khes'yc Mount - Debug Mode: Enabled");
-			km_debug = true;
-		end
-
-	elseif (msg == "macro") then
-		KhesycMountCreateMacro();
-		PickupMacro(GetMacroIndexByName("km_mount"));
-
-	elseif (msg ~= nil and msg ~= "") then
-		print("Khes'yc Mount - Command Unknown: " .. msg);
-
-	elseif (UnitAffectingCombat("player")) then
-		C_MountJournal.SummonByID(0);
-
-	else
-	   KhesycMountUpdateMacro();
 	end
-end
 
 --declarations
-local addon = ...;
-local addonTitle = C_AddOns.GetAddOnMetadata(addon, "Title");
-local addonVersion = C_AddOns.GetAddOnMetadata(addon, "Version");
-local mountJournal = {};
-local names = {};
-local nameKey = {};
-local icons = {};
-local maxInd = 1;
-local listInd = 1;
-local km_list = {};
-local hasVashjir = 0;
-local lastDryTime = GetTime();
-local typeOption = "flying";
-local effect = "mount";
-local longNames = {};
-local travelFormSpellInfo = C_Spell.GetSpellInfo(783);
-local soarSpellInfo = C_Spell.GetSpellInfo(381322);
-local driveSpellInfo = C_Spell.GetSpellInfo(1215279);
-local macroTitle = "# Auto-created by Khes'yc Mount\n";
-local macroDruid = "/cancelform\n";
-local macroText = "/km\n/run C_MountJournal.SummonByID(0);";
+	local addon = ...;
+	local addonTitle = C_AddOns.GetAddOnMetadata(addon, "Title");
+	local addonVersion = C_AddOns.GetAddOnMetadata(addon, "Version");
+	local mountJournal = {};
+	local names = {};
+	local nameKey = {};
+	local icons = {};
+	local maxInd = 1;
+	local listInd = 1;
+	local km_list = {};
+	local hasVashjir = 0;
+	local lastDryTime = GetTime();
+	local typeOption = "flying";
+	local effect = "mount";
+	local longNames = {};
+	local travelFormSpellInfo = C_Spell.GetSpellInfo(783);
+	local soarSpellInfo = C_Spell.GetSpellInfo(381322);
+	local driveSpellInfo = C_Spell.GetSpellInfo(1215279);
+	local macroTitle = "# Auto-created by Khes'yc Mount\n";
+	local macroDruid = "/cancelform\n";
+	local macroText = "/km\n/run C_MountJournal.SummonByID(0);";
 
 --Create the Blizzard addon option frame
 	local panel = CreateFrame("Frame", addonTitle .. "BlizzOptions");
