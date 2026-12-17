@@ -1,0 +1,1407 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/..\..\FrameXML\UI.xsd">
+
+	<Frame name="km_pos" enableMouse="true" virtual="true">
+		<Size x="400" y="25" />
+		<Scripts>
+			<OnLeave>KhesycMountResetTooltip();</OnLeave>
+		</Scripts>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString
+					parentKey="Label"
+					inherits="SystemFont_Outline"
+					text=""
+					justifyV="TOP"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="35" y="-7" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+		</Layers>
+	</Frame>
+
+	<Button name="km_Icon" inherits="SecureActionButtonTemplate" motionScriptsWhileDisabled="true" virtual="true">
+	    <Size x="25" y="25" />
+		<Anchors>
+			<Anchor point="TOPLEFT">
+				<Offset>
+					<AbsDimension x="5" />
+				</Offset>
+			</Anchor>
+		</Anchors>
+	    <HighlightTexture parentKey="Highlight" file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD" />
+		<Layers>
+	        <Layer level="OVERLAY">
+	            <Texture parentKey="Unusable" setAllPoints="true" hidden="true">
+	                <Color r="1" g="0" b="0" />
+	            </Texture>
+	        </Layer>
+	    </Layers>
+	    <Scripts>
+			<OnLeave>KhesycMountResetTooltip();</OnLeave>
+	    </Scripts>
+	</Button>
+
+	<Frame name="km_Settings" enableMouse="true" movable="true" hidden="true" parent="UIParent" inherits="backdropTemplate" >
+	    <KeyValues>
+	        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+	    </KeyValues>
+		<Scripts>
+			<OnUpdate>
+				self:RegisterForDrag("LeftButton");
+			</OnUpdate>
+			<OnDragStart>self:StartMoving();</OnDragStart>
+			<OnDragStop>self:StopMovingOrSizing();</OnDragStop>
+		</Scripts>
+		<Size x="600" y="390" />
+		<Anchors>
+			<Anchor point="CENTER" relativeTo="UIParent"/>
+		</Anchors>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Khes'yc Mount Settings"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-10" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+		</Layers>
+		<Frames>
+			<Frame name="km_Type" inherits="backdropTemplate" >
+			    <KeyValues>
+			        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+			    </KeyValues>
+				<Size x="150" y="35" />
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="10" y="-30" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Layers>
+					<Layer level="ARTWORK">
+						<FontString
+							parentKey="Label"
+							inherits="SystemFont_Outline"
+							text="Flying"
+							justifyV="TOP"
+							justifyH="LEFT">
+							<Size>
+								<AbsDimension y="10" />
+							</Size>
+							<Anchors>
+								<Anchor point="TOPLEFT">
+									<Offset>
+										<AbsDimension x="10" y="-10" />
+									</Offset>
+								</Anchor>
+							</Anchors>
+							<Color r="1" g="1" b="0" a="1" />
+						</FontString>
+					</Layer>
+				</Layers>
+			</Frame>
+			<Button parentKey="Open" inherits="UIPanelButtonTemplate" text="V">
+				<Size x="35" y="35" />
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="155" y="-30" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						KhesycMountTypesOpen();
+					</OnClick>
+				</Scripts>
+			</Button>
+			<Button parentKey="Tips" inherits="UIPanelButtonTemplate" text="?">
+				<Size x="30" y="30" />
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="-40" y="-5" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						km_Tips:Show();
+						KhesycMountSettingsOpen();
+					</OnClick>
+				</Scripts>
+			</Button>
+			<Button parentKey="Close" inherits="UIPanelButtonTemplate" text="X">
+				<Size x="30" y="30" />
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="-5" y="-5" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						KhesycMountSettingsOpen();
+					</OnClick>
+				</Scripts>
+			</Button>
+			<Frame name="km_Categories" hidden="true" inherits="backdropTemplate">
+			    <KeyValues>
+			        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+			    </KeyValues>
+				<Size x="200" y="235" />
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeTo="km_Settings">
+						<Offset>
+							<AbsDimension x="10" y="-60" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Frames>
+					<Frame parentKey="SetGround" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("ground");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Ground"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetFlying" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-30" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("flying");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Flying"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetGParty" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-55" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("gparty");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Group Ground (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetFParty" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-80" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("fparty");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Group Flying (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetVendor" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-105" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("vendor");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Vendor (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetSwim" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-130" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("swim");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Swimming (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetAhnQiraj" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-155" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("qiraj");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Ahn'Qiraj (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetMaw" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-180" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("maw");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="The Maw (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+					<Frame parentKey="SetGoblin" enableMouse="true">
+						<Size x="130" y="25" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-205" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>
+								KhesycMountUpdateTypeOption("goblin");
+								KhesycMountTypesOpen();
+							</OnMouseUp>
+						</Scripts>
+						<Layers>
+							<Layer level="ARTWORK">
+								<FontString
+									parentKey="Label"
+									inherits="SystemFont_Outline"
+									text="Undermine (Account)"
+									justifyV="TOP"
+									justifyH="LEFT">
+									<Size>
+										<AbsDimension y="10" />
+									</Size>
+									<Anchors>
+										<Anchor point="TOPLEFT">
+											<Offset>
+												<AbsDimension x="5" y="-5" />
+											</Offset>
+										</Anchor>
+									</Anchors>
+									<Color r="1" g="1" b="0" a="1" />
+								</FontString>
+							</Layer>
+						</Layers>
+					</Frame>
+				</Frames>
+			</Frame>
+			<Frame name="km_DisplayMounts" parent="km_Settings" inherits="backdropTemplate" >
+			    <KeyValues>
+			        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+			    </KeyValues>
+				<Size x="580" y="310" />
+				<Anchors>
+					<Anchor point="TOPLEFT">
+						<Offset>
+							<AbsDimension x="10" y="-70" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnMouseWheel>KhesycMountScrollMountList(-1 * delta);</OnMouseWheel>
+				</Scripts>
+				<Frames>
+					<Frame parentKey="pos_01" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(1);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(1);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(1);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(1);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_02" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-30" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(2);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(2);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(2);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(2);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_03" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-55" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(3);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(3);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(3);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(3);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_04" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-80" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(4);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(4);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(4);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(4);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_05" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-105" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(5);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(5);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(5);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(5);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_06" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-130" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(6);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(6);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(6);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(6);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_07" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-155" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(7);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(7);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(7);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(7);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_08" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-180" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(8);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(8);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(8);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(8);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_09" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-205" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(9);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(9);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(9);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(9);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_10" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-230" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(10);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(10);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(10);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(10);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_11" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-255" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(11);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(11);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(11);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(11);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Frame parentKey="pos_12" enableMouse="true" inherits="km_pos">
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="5" y="-280" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnMouseUp>KhesycMountRun(12);</OnMouseUp>
+							<OnEnter>KhesycMountSetTooltip(12);</OnEnter>
+						</Scripts>
+						<Frames>
+							<Button parentKey="Icon" inherits="km_Icon">
+								<Scripts>
+									<OnClick>KhesycMountRun(12);</OnClick>
+									<OnEnter>KhesycMountSetTooltip(12);</OnEnter>
+								</Scripts>
+							</Button>
+						</Frames>
+					</Frame>
+					<Button parentKey="PageUp" inherits="UIPanelButtonTemplate" text="^">
+						<Size x="30" y="30" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="405" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								KhesycMountScrollMountList(-12);
+							</OnClick>
+						</Scripts>
+					</Button>
+					<Button parentKey="PageDown" inherits="UIPanelButtonTemplate" text="v">
+						<Size x="30" y="30" />
+						<Anchors>
+							<Anchor point="TOPLEFT">
+								<Offset>
+									<AbsDimension x="405" y="-275" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								KhesycMountScrollMountList(12);
+							</OnClick>
+						</Scripts>
+					</Button>
+					<Button parentKey="Add" inherits="UIPanelButtonTemplate" text="+">
+						<Size x="30" y="30" />
+						<Anchors>
+							<Anchor point="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="-40" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								KhesycMountChangeSelection("add");
+							</OnClick>
+						</Scripts>
+					</Button>
+					<Button parentKey="Drop" inherits="UIPanelButtonTemplate" text="-">
+						<Size x="30" y="30" />
+						<Anchors>
+							<Anchor point="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="-5" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								KhesycMountChangeSelection("drop");
+							</OnClick>
+						</Scripts>
+					</Button>
+					<Button parentKey="Done" inherits="UIPanelButtonTemplate" text="Done" hidden="true">
+						<Size x="65" y="30" />
+						<Anchors>
+							<Anchor point="TOPRIGHT">
+								<Offset>
+									<AbsDimension x="-5" y="-5" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Scripts>
+							<OnClick>
+								KhesycMountChangeSelection("done");
+							</OnClick>
+						</Scripts>
+					</Button>
+					<Frame parentKey="ModelPreview" hidden="true" inherits="backdropTemplate" >
+					    <KeyValues>
+					        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+					    </KeyValues>
+						<Size x="300" y="390" />
+						<Anchors>
+							<Anchor point="TOPLEFT" relativeTo="km_Settings">
+								<Offset>
+									<AbsDimension x="-300" />
+								</Offset>
+							</Anchor>
+						</Anchors>
+						<Frames>
+					       <PlayerModel parentKey="Model">
+								<Size x="250" y="250" />
+					            <Anchors>
+					                <Anchor point="TOPLEFT" x="25" y="-8" />
+					            </Anchors>
+					        </PlayerModel>
+					    </Frames>
+					</Frame>
+				</Frames>
+			</Frame>
+		</Frames>
+	</Frame>
+
+	<Frame name="km_Tips" enableMouse="true" hidden="true" parent="UIParent" inherits="backdropTemplate" >
+	    <KeyValues>
+	        <KeyValue key="backdropInfo" value="BACKDROP_TOOLTIP_16_16_5555" type="global"/>
+	    </KeyValues>
+		<Size x="900" y="600" />
+		<Anchors>
+			<Anchor point="CENTER"/>
+		</Anchors>
+		<Frames>
+			<Button parentKey="close" inherits="UIPanelButtonTemplate" text="X">
+				<Size x="30" y="30" />
+				<Anchors>
+					<Anchor point="TOPRIGHT">
+						<Offset>
+							<AbsDimension x="-5" y="-5" />
+						</Offset>
+					</Anchor>
+				</Anchors>
+				<Scripts>
+					<OnClick>
+						km_Tips:Hide();
+					</OnClick>
+				</Scripts>
+			</Button>
+		</Frames>
+		<Layers>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Khes'yc Mount Features:"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-10" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					parentKey="km_Version"
+					text="v. Unknown?"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-30" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="/km macro - this command will rebuild the Khes'yc Mount macro and pick it up to your cursor to place on your action bars!"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-50" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Pitch Lock (hold "Alt") - This locks the camera pitch angle to make correcting your flight/swimming angle easier.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-70" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Note: You will still need to manually move your character to the locked camera angle."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="50" y="-90" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Blizz restricts this from happening automagically."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="50" y="-110" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="/km settings - This opens the settings to select and assign mounts."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-130" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Categories - most categories are chosen by area, toon skills, and group size."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-190" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Vendor mounts are accessed by holding shift."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-210" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Group and Flying Categories are character specific. Other categories are account-wide."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-230" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Click on a mount's name to use that specific mount."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-250" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='"^" and "v" buttons will page up and page down to scroll quickly through the mount list.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-270" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="You can also use the mouse wheel to scroll slowly through the mount list."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-290" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='"+" and "-" buttons will allow you to add or remove mounts by clicking on them.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-310" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='"?" button will reopen this window for future reference. You can also use /km tips.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-330" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Build Notes:"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-370" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Updated interface number for 11.2.0'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-390" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Lots and lots and LOTS of back-end updates and rework.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-410" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Updated to use macros instead of an additional UI element.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-430" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Removed additional UI element, related layout options, and keybinding settings.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-450" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Updated slash commands to use uniform "/km" with different msg commands.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-470" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text='Removed a bunch of old comments from the change log.'
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="20" y="-490" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<!--
+			-->
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Feedback, questions, or comments? Email us at apps@khesyc.com"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-530" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="Please consider supporting this and our other projects at www.khesyc.com via Patreon at www.patreon.com/khesyc"
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="10" y="-550" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+			<Layer level="ARTWORK">
+				<FontString
+					inherits="SystemFont_Outline"
+					text="or Venmo at @Khesyc."
+					justifyV="MIDDLE"
+					justifyH="LEFT">
+					<Size>
+						<AbsDimension y="10" />
+					</Size>
+					<Anchors>
+						<Anchor point="TOPLEFT">
+							<Offset>
+								<AbsDimension x="30" y="-570" />
+							</Offset>
+						</Anchor>
+					</Anchors>
+					<Color r="1" g="1" b="0" a="1" />
+				</FontString>
+			</Layer>
+		</Layers>
+	</Frame>
+	<Script File="Khesyc_Mount.lua"/>
+</Ui>
