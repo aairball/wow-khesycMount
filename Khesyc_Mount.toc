@@ -1,7 +1,10 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: Khes'yc Mount
 ## Author: A. L. Hardy
-## Version: 4.0.261013
+## Version: 4.0.261217
+## X-Curse-Project-ID: 407692
+## X-Wago-ID: J96EdANg
+## X-WoWI-ID: 26341
 ##SavedVariables: km_gparty, km_fparty, km_swim, km_vendor, km_version, km_qiraj, km_maw, km_goblin, km_mastLayout
 ##SavedVariablesPerCharacter: km_ground, km_flying, km_indLayout
 
